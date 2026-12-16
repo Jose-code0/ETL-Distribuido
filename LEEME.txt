@@ -1,0 +1,57 @@
+EXAMEN PRACTICO - ETL DISTRIBUIDO
+Curso: Estructura de Datos
+Estudiante: Jose Francisco Gutierrez Villalobos
+
+REQUISITO
+Python 3 (no requiere instalar bibliotecas ni tener Internet).
+Descomprima el ZIP completo en una carpeta antes de abrir los archivos.
+
+1. EJECUCION LOCAL
+Abra INICIAR_ETL.bat con doble clic. Apareceran tres ventanas:
+  PC 3 - Carga (servidor, puerto 5052).
+  PC 2 - Transformacion (servidor, puerto 5051).
+  PC 1 - Extraccion (cliente).
+En la ventana PC 1 escriba datos_prueba.csv y presione Enter.
+Tambien puede arrastrar el archivo desde el Explorador hacia esa ventana.
+
+Si no abre el lanzador, abra tres terminales en la carpeta y ejecute:
+  Terminal 1: py -3 carga.py
+  Terminal 2: py -3 transformacion.py
+  Terminal 3: py -3 extraccion.py
+Si el comando py no esta disponible, use python en su lugar.
+
+2. DEMOSTRACION
+La prueba de ejemplo lee 4 registros, elimina 1 fila vacia, limpia espacios,
+agrega la columna fila_etl y guarda 3 registros en:
+  resultados/datos_prueba_transformado.csv
+Abra este archivo con Excel o el Bloc de notas.
+
+Para el archivo nuevo del profesor, mantenga las tres ventanas abiertas.
+Arrastre el archivo nuevo a la ventana PC 1 y presione Enter.
+El archivo final aparecera en la carpeta resultados, con el sufijo
+_transformado.csv. El original no se modifica.
+
+3. EXPLICACION AL DOCENTE
+Extraccion lee el archivo y construye una lista de diccionarios.
+Transformacion recibe registros, limpia espacios, descarta filas vacias
+y agrega un numero de fila consecutivo, sin reemplazar campos originales.
+Carga escribe el archivo CSV en disco y confirma que fue guardado.
+El intercambio se realiza por sockets TCP/IP: mensajes JSON codificados
+en UTF-8, con un encabezado de 4 bytes que indica la longitud del mensaje.
+Cada etapa se ejecuta en un proceso independiente. La comunicacion local
+se realiza por 127.0.0.1. No equivale a una prueba de tres equipos fisicos.
+
+4. FORMATOS
+CSV, TSV, TXT, JSON y XLSX. Los archivos tabulares usan la primera fila
+no vacia como encabezados. XLSX admite hojas con valores almacenados; no
+recalcula formulas ni conserva formatos visuales. Los textos simples sin
+delimitador se leen linea a linea. CSV de salida en UTF-8 con separador ;.
+El resultado de una entrada repetida reemplaza su CSV anterior.
+
+5. OPCIONAL: TRES COMPUTADORAS EN UNA LAN
+PC 3: py -3 carga.py --escuchar 0.0.0.0
+PC 2: py -3 transformacion.py --escuchar 0.0.0.0 --destino IP_PC3
+PC 1: py -3 extraccion.py --destino IP_PC2
+Sustituya IP_PC2 e IP_PC3 por las direcciones IPv4 reales de cada equipo.
+Permita la comunicacion en la red privada si Windows lo solicita.
+Los puertos TCP son 5051 y 5052. Use solamente la red local autorizada.
